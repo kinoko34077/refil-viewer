@@ -17,8 +17,8 @@ test('legacy PDF.js Refil adapter is not a shipped source entry point', async ()
   assert.equal(await exists('public/pdfjs/web/refil-adapter.js'), false)
   assert.equal(await exists('public/pdfjs-wrapper.html'), false)
 
-  const viewer = await read('public/pdfjs/web/viewer.html')
-  assert.doesNotMatch(viewer, /refil-adapter\.js/)
+  assert.equal(await exists('public/pdfjs'), false,
+    'the retired static PDF.js tree must not be shipped')
 })
 
 test('primary Vue PDF renderer does not depend on the legacy public PDF.js Refil surface', async () => {

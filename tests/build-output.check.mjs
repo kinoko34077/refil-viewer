@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url'
 
 const distUrl = new URL('../dist/', import.meta.url)
 const distPath = fileURLToPath(distUrl)
-const read = (relativePath) => fs.readFile(new URL(relativePath, distUrl), 'utf8')
 const exists = async (relativePath) => {
   try {
     await fs.access(new URL(relativePath, distUrl))
@@ -37,9 +36,8 @@ assert.equal(await exists('pdfjs/web/refil-adapter.js'), false,
 assert.equal(await exists('pdfjs-wrapper.html'), false,
   'legacy Refil PDF.js wrapper must not be present in production output')
 
-const viewer = await read('pdfjs/web/viewer.html')
-assert.doesNotMatch(viewer, /refil-adapter\.js/,
-  'production PDF.js viewer must not load the legacy Refil adapter')
+assert.equal(await exists('pdfjs'), false,
+  'production output must exclude the retired static PDF.js viewer tree')
 
 const outputFiles = await listFiles(distPath)
 const bundledWorker = outputFiles.find((relativePath) =>
