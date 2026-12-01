@@ -21,7 +21,7 @@ Last verified: 2026-10-04 — Issue #13 / PR #14 accepted on main `64bb3143deeb1
 - Page readiness no longer constructs a CSS selector from document-provided page IDs; Markdown pages emit the component event directly.
 - Invalid Refil documents preserve the last accepted page set while exposing a bounded retryable load error.
 - The legacy public PDF.js Refil adapter/wrapper is unsupported and absent from accepted shipped source; the supported Refil surface is the primary Vue/Vite application.
-- `npm run verify` includes a post-build check that rejects reintroduction of the legacy PDF.js Refil adapter/wrapper in production output.
+- `npm run verify` includes a post-build check that rejects reintroduction of the retired static PDF.js tree or legacy Refil wrapper in production output.
 - PDF pages use the repository-managed `pdfjs-dist` worker bundled into production output; runtime cdnjs worker loading is removed.
 - PDF load/page/canvas/render failures expose a visible retryable error state, while successful render emits `page-ready` only after render completion (#13).
 
@@ -35,7 +35,7 @@ Last verified: 2026-10-04 — Issue #13 / PR #14 accepted on main `64bb3143deeb1
 - `knt verify` runs Project-owned Node regression tests and then the existing Vite production build.
 - Browser-specific scroll feel, focus behavior, thumbnail timing, and layout at different zoom/viewport combinations remain manual smoke-test boundaries even though current-page selection logic is covered by deterministic tests.
 - The Base does not generate a framework or viewer-specific helper.
-- The static `public/pdfjs/web/viewer.html` asset is not a supported Refil loader and must not load `refil-adapter.js`.
+- The unsupported standalone `public/pdfjs/` tree is retired from source and build output (#23); the primary PDF rendering and bundled worker remain supported.
 - External PDF `src` URLs remain allowed by the current product contract; #13 changes worker supply/recovery only and does not impose an offline or same-origin policy.
 
 ## Next work
